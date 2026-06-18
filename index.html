@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>孙爽 · 做自己的太阳</title>
+    <style>
+        /* ---------- 全局重置 & 配色变量 ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary: #F97316;      /* 温暖橙 */
+            --bg: #FFFBEB;          /* 米白 */
+            --text-dark: #2D2A24;
+            --shadow: 0 10px 30px rgba(249, 115, 22, 0.15);
+        }
+
+        body {
+            font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background-color: var(--bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ---------- 顶部导航 ---------- */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 251, 235, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(249, 115, 22, 0.15);
+            padding: 16px 0;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ---------- 大横幅 Hero ---------- */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            line-height: 1.3;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 .highlight {
+            color: var(--primary);
+            position: relative;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: #6B6256;
+            margin-bottom: 40px;
+            letter-spacing: 6px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 14px 48px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 25px rgba(249, 115, 22, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(249, 115, 22, 0.4);
+        }
+
+        /* ---------- 通用标题 ---------- */
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .section-title span {
+            color: var(--primary);
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #8A7E6E;
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+        }
+
+        section {
+            padding: 80px 0;
+            border-bottom: 1px dashed rgba(249, 115, 22, 0.2);
+        }
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        /* ---------- 关于我 ---------- */
+        .about-text {
+            max-width: 750px;
+            margin: 0 auto;
+            font-size: 1.15rem;
+            background: white;
+            padding: 40px 50px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            line-height: 2;
+            color: #3D352C;
+            border-left: 6px solid var(--primary);
+        }
+
+        /* ---------- 技能进度条 ---------- */
+        .skills-wrapper {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .skill-item {
+            margin-bottom: 28px;
+        }
+
+        .skill-item .skill-name {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #f0e8d8;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 20px;
+            width: 0%;
+            transition: width 1s ease-in-out;
+            box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.3);
+        }
+
+        /* ---------- 作品展示 ---------- */
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .work-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .work-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-8px);
+        }
+
+        .work-card .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .work-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .work-card p {
+            color: #7A6E5E;
+            font-size: 0.95rem;
+        }
+
+        /* ---------- 页脚 ---------- */
+        footer {
+            text-align: center;
+            padding: 40px 0 30px;
+            color: #9A8E7E;
+            font-size: 1rem;
+            border-top: 1px solid rgba(249, 115, 22, 0.15);
+            margin-top: 20px;
+        }
+        footer .heart {
+            color: var(--primary);
+        }
+
+        /* ---------- 响应式适配（手机端） ---------- */
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .nav-links {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero .subtitle {
+                font-size: 1.1rem;
+                letter-spacing: 3px;
+            }
+            .about-text {
+                padding: 25px 20px;
+                font-size: 1rem;
+            }
+            .work-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            section {
+                padding: 50px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .btn-primary {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部导航 -->
+    <header>
+        <div class="container nav">
+            <div class="logo">孙爽</div>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#about">关于</a></li>
+                <li><a href="#skills">技能</a></li>
+                <li><a href="#work">作品</a></li>
+                <li><a href="#footer">联系</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- 大横幅 Hero -->
+    <section id="home" class="hero container">
+        <h1>
+            愿你成为自己的太阳，<br><span class="highlight">无需借谁的光</span>
+        </h1>
+        <p class="subtitle">温暖坚韧 · 向阳而生</p>
+        <a href="#about" class="btn-primary">走进我的世界</a>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">关于 <span>我</span></h2>
+            <p class="section-sub">温暖代码 · 治愈生活</p>
+            <div class="about-text">
+                我是孙爽，一个相信代码有温度的治愈系开发者。在 0 与 1 的世界里，我追求逻辑的严谨，也迷恋设计的温柔。日常喜欢把生活中的小确幸转化为灵动的交互，用技术去触达人心。热爱生活，热爱 coding，愿我们都能在热爱的领域里，闪闪发光。
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能展示 -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">我的 <span>技能</span></h2>
+            <p class="section-sub">持续进化，保持热爱</p>
+            <div class="skills-wrapper">
+                <div class="skill-item">
+                    <div class="skill-name"><span>HTML / CSS</span><span>90%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 90%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name"><span>JavaScript</span><span>75%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 75%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name"><span>Python</span><span>65%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 65%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name"><span>UI 设计</span><span>80%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 80%;"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 作品展示 -->
+    <section id="work">
+        <div class="container">
+            <h2 class="section-title">我的 <span>作品</span></h2>
+            <p class="section-sub">每个练习，都是成长的印记</p>
+            <div class="work-grid">
+                <div class="work-card">
+                    <span class="icon">🌱</span>
+                    <h3>练习项目 01</h3>
+                    <p>温暖治愈系页面设计，用色彩传递情绪。</p>
+                </div>
+                <div class="work-card">
+                    <span class="icon">☀️</span>
+                    <h3>练习项目 02</h3>
+                    <p>响应式布局实战，适配各种屏幕尺寸。</p>
+                </div>
+                <div class="work-card">
+                    <span class="icon">✨</span>
+                    <h3>练习项目 03</h3>
+                    <p>交互动效小练习，让页面更生动。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚（联系） -->
+    <footer id="footer">
+        <div class="container">
+            <p>© 2026 孙爽 · 做自己的太阳 <span class="heart">☀️</span></p>
+            <p style="margin-top: 8px; font-size: 0.9rem; color: #B8AA9A;">
+                <span>📧 shuang.sun@example.com</span> &nbsp;|&nbsp; <span>📍 在代码里遇见温暖</span>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
